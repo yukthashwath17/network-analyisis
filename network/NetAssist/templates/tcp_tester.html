@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow"><span class="eyebrow-dot"></span> TRANSPORT CONNECTIVITY</div><h1>TCP Connection Tester</h1><p class="page-lead">Attempt one TCP connection to a host and a port you specify.</p></div>
+  <div class="module-mark cyan-mark">↔</div>
+</div>
+<div class="tool-layout">
+  <section class="panel form-panel">
+    <div class="panel-heading"><div><div class="eyebrow">SINGLE ENDPOINT TEST</div><h2>Test a TCP service</h2></div><span class="mini-tag">SOCKET CONNECT</span></div>
+    <form class="diagnostic-form" data-endpoint="/api/tcp-test" data-kind="tcp">
+      <label for="tcpTarget">Hostname or IP address</label>
+      <div class="input-with-icon"><span>⌖</span><input id="tcpTarget" name="target" type="text" maxlength="253" placeholder="e.g. localhost or example.com" required></div>
+      <label for="tcpPort" class="second-label">TCP port</label>
+      <div class="input-with-icon"><span>#</span><input id="tcpPort" name="port" type="number" min="1" max="65535" step="1" placeholder="e.g. 443" required></div>
+      <p class="field-help">Tests only this single port with a 3-second connection timeout. No scanning.</p>
+      <button class="button button-primary submit-button" type="submit"><span class="button-label">Test TCP connection</span><span class="button-arrow">→</span></button>
+    </form>
+  </section>
+  <aside class="panel info-panel"><div class="eyebrow">CONNECTION DETAILS</div><h3>Bounded and focused</h3><ul class="feature-list"><li><span>01</span>One destination host</li><li><span>02</span>One port from 1 to 65535</li><li><span>03</span>Connection result and elapsed time</li><li><span>04</span>Short timeout for responsiveness</li></ul><div class="info-callout">A failed connection can indicate filtering, a closed service, routing, or DNS issues—not only a server outage.</div></aside>
+</div>
+<section class="result-section" id="resultSection" hidden><div class="section-title-row"><div><div class="eyebrow">DIAGNOSTIC OUTPUT</div><h2>TCP result</h2></div><span class="result-time" id="resultTime"></span></div><div class="result-content" id="resultContent"></div></section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow"><span class="eyebrow-dot"></span> ADDRESS PLANNING</div><h1>Subnet Calculator</h1><p class="page-lead">Calculate IPv4 network boundaries, masks, and usable host capacity.</p></div>
+  <div class="module-mark pink-mark">▦</div>
+</div>
+<div class="tool-layout">
+  <section class="panel form-panel">
+    <div class="panel-heading"><div><div class="eyebrow">IPv4 NETWORKING</div><h2>Define a subnet</h2></div><span class="mini-tag">IPADDRESS MODULE</span></div>
+    <form class="diagnostic-form" data-endpoint="/api/subnet" data-kind="subnet">
+      <label for="subnetAddress">IPv4 address or CIDR network</label>
+      <div class="input-with-icon"><span>▦</span><input id="subnetAddress" name="address" type="text" maxlength="64" placeholder="e.g. 192.168.10.25" required></div>
+      <label for="subnetMask" class="second-label">Subnet mask or prefix <span class="optional-label">OPTIONAL IF CIDR PROVIDED ABOVE</span></label>
+      <div class="input-with-icon"><span>/</span><input id="subnetMask" name="mask" type="text" maxlength="32" placeholder="e.g. 255.255.255.0 or 24"></div>
+      <p class="field-help">Enter a prefix in the address (192.168.1.0/24) or use the second field.</p>
+      <button class="button button-primary submit-button" type="submit"><span class="button-label">Calculate subnet</span><span class="button-arrow">→</span></button>
+    </form>
+  </section>
+  <aside class="panel info-panel"><div class="eyebrow">CALCULATED FIELDS</div><h3>Network breakdown</h3><ul class="feature-list"><li><span>01</span>Network and broadcast address</li><li><span>02</span>Subnet and wildcard masks</li><li><span>03</span>First and last usable hosts</li><li><span>04</span>Address and host counts</li></ul><div class="info-callout">Calculations use standard IPv4 network rules, including /31 and /32 edge cases.</div></aside>
+</div>
+<section class="result-section" id="resultSection" hidden><div class="section-title-row"><div><div class="eyebrow">DIAGNOSTIC OUTPUT</div><h2>Subnet result</h2></div><span class="result-time" id="resultTime"></span></div><div class="result-content" id="resultContent"></div></section>
+{% endblock %}

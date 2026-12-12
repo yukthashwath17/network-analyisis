@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow"><span class="eyebrow-dot"></span> NAME RESOLUTION</div><h1>DNS Lookup</h1><p class="page-lead">Query the system resolver for available IPv4 and IPv6 address records.</p></div>
+  <div class="module-mark amber-mark">◎</div>
+</div>
+<div class="tool-layout">
+  <section class="panel form-panel">
+    <div class="panel-heading"><div><div class="eyebrow">SYSTEM RESOLVER</div><h2>Resolve a hostname</h2></div><span class="mini-tag">PYTHON SOCKET</span></div>
+    <form class="diagnostic-form" data-endpoint="/api/dns" data-kind="dns">
+      <label for="dnsTarget">Domain name or IP address</label>
+      <div class="input-with-icon"><span>◎</span><input id="dnsTarget" name="target" type="text" maxlength="253" placeholder="e.g. example.com" required></div>
+      <p class="field-help">Uses the DNS resolver configured on this computer.</p>
+      <button class="button button-primary submit-button" type="submit"><span class="button-label">Resolve DNS</span><span class="button-arrow">→</span></button>
+    </form>
+  </section>
+  <aside class="panel info-panel"><div class="eyebrow">RECORD DETAILS</div><h3>Resolver output</h3><ul class="feature-list"><li><span>A</span>IPv4 addresses</li><li><span>AAAA</span>IPv6 addresses</li><li><span>HOST</span>Canonical hostname when provided</li></ul><div class="info-callout">Results reflect the local operating system resolver and may be affected by its cache or network.</div></aside>
+</div>
+<section class="result-section" id="resultSection" hidden><div class="section-title-row"><div><div class="eyebrow">DIAGNOSTIC OUTPUT</div><h2>DNS result</h2></div><span class="result-time" id="resultTime"></span></div><div class="result-content" id="resultContent"></div></section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow"><span class="eyebrow-dot"></span> CONNECTIVITY CHECK</div><h1>Ping Test</h1><p class="page-lead">Send a small set of echo requests and measure destination response.</p></div>
+  <div class="module-mark purple-mark">⌁</div>
+</div>
+<div class="tool-layout">
+  <section class="panel form-panel">
+    <div class="panel-heading"><div><div class="eyebrow">ICMP ECHO</div><h2>Test host reachability</h2></div><span class="mini-tag">REAL SYSTEM PING</span></div>
+    <form class="diagnostic-form" data-endpoint="/api/ping" data-kind="ping">
+      <label for="pingTarget">Destination hostname or IP</label>
+      <div class="input-with-icon"><span>⌖</span><input id="pingTarget" name="target" type="text" maxlength="253" placeholder="e.g. 1.1.1.1 or example.com" required></div>
+      <p class="field-help">Runs up to 4 echo requests with a bounded command timeout.</p>
+      <button class="button button-primary submit-button" type="submit"><span class="button-label">Run ping test</span><span class="button-arrow">→</span></button>
+    </form>
+  </section>
+  <aside class="panel info-panel"><div class="eyebrow">PING METRICS</div><h3>Connectivity signals</h3><ul class="feature-list"><li><span>01</span>Reachability status</li><li><span>02</span>Packets sent and received</li><li><span>03</span>Packet loss percentage</li><li><span>04</span>Average response time</li></ul><div class="info-callout">Some hosts or firewalls block ICMP. No reply does not always mean the service is offline.</div></aside>
+</div>
+<section class="result-section" id="resultSection" hidden><div class="section-title-row"><div><div class="eyebrow">DIAGNOSTIC OUTPUT</div><h2>Ping result</h2></div><span class="result-time" id="resultTime"></span></div><div class="result-content" id="resultContent"></div></section>
+{% endblock %}

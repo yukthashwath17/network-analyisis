@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading overview-heading">
+  <div>
+    <div class="eyebrow"><span class="eyebrow-dot"></span> NETWORK OPERATIONS CENTER</div>
+    <h1>Good to see you.</h1>
+    <p class="page-lead">Your local network diagnostic workspace is ready.</p>
+  </div>
+  <div class="date-chip"><span>◷</span><span id="currentDate">LOCAL TIME</span></div>
+</div>
+
+<section class="welcome-banner">
+  <div class="welcome-grid"></div>
+  <div class="welcome-content">
+    <span class="banner-label">NETASSIST DIAGNOSTICS</span>
+    <h2>Understand your network.<br><em>One test at a time.</em></h2>
+    <p>Run targeted checks for addressing, connectivity, routes, DNS, subnets, and TCP services.</p>
+    <a class="button button-light" href="{{ url_for('ip_analyzer_page') }}">Open IP Analyzer <span>↗</span></a>
+  </div>
+  <div class="network-art" aria-hidden="true">
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+    <div class="orbit orbit-three"></div>
+    <div class="orbit-core"><span>◎</span></div>
+    <i class="orbit-node node-a"></i><i class="orbit-node node-b"></i><i class="orbit-node node-c"></i>
+  </div>
+</section>
+
+<section class="overview-grid" aria-label="Network overview">
+  <article class="overview-card">
+    <div class="metric-top"><span class="metric-icon blue-icon">⌁</span><span class="metric-trend">LOCAL</span></div>
+    <div class="metric-label">HOST NAME</div>
+    <div class="metric-value small-value" id="hostName">Loading…</div>
+    <div class="metric-foot">This computer</div>
+  </article>
+  <article class="overview-card">
+    <div class="metric-top"><span class="metric-icon violet-icon">⌖</span><span class="metric-trend">IPv4</span></div>
+    <div class="metric-label">LOCAL ADDRESS</div>
+    <div class="metric-value small-value" id="localAddress">Checking…</div>
+    <div class="metric-foot">Resolved from this host</div>
+  </article>
+  <article class="overview-card">
+    <div class="metric-top"><span class="metric-icon green-icon">✓</span><span class="metric-trend">READY</span></div>
+    <div class="metric-label">DIAGNOSTIC CHECKS</div>
+    <div class="metric-value" id="totalChecks">0</div>
+    <div class="metric-foot">Since this server started</div>
+  </article>
+  <article class="overview-card">
+    <div class="metric-top"><span class="metric-icon amber-icon">◉</span><span class="metric-trend">TOOLS</span></div>
+    <div class="metric-label">TOOLS USED</div>
+    <div class="metric-value" id="toolsUsed">0 <small>/ 6</small></div>
+    <div class="metric-foot">Unique diagnostic modules</div>
+  </article>
+</section>
+
+<section class="section-title-row">
+  <div>
+    <div class="eyebrow">YOUR TOOLKIT</div>
+    <h2>Network diagnostics</h2>
+  </div>
+  <span class="section-note">Six focused tools · Results from real system operations</span>
+</section>
+<section class="tool-grid">
+  <a class="tool-card" href="{{ url_for('ip_analyzer_page') }}">
+    <div class="tool-card-top"><span class="tool-icon icon-blue">⌕</span><span class="tool-arrow">↗</span></div>
+    <h3>IP Address Analyzer</h3>
+    <p>Resolve a host and inspect IP version, address class, and range.</p><span class="tool-link">Analyze address
+      <b>→</b></span>
+  </a>
+  <a class="tool-card" href="{{ url_for('ping_page') }}">
+    <div class="tool-card-top"><span class="tool-icon icon-purple">⌁</span><span class="tool-arrow">↗</span></div>
+    <h3>Ping Test</h3>
+    <p>Check reachability and round-trip response time with system ping.</p><span class="tool-link">Test reachability
+      <b>→</b></span>
+  </a>
+  <a class="tool-card" href="{{ url_for('traceroute_page') }}">
+    <div class="tool-card-top"><span class="tool-icon icon-green">⇢</span><span class="tool-arrow">↗</span></div>
+    <h3>Traceroute</h3>
+    <p>Inspect responding network hops toward a destination.</p><span class="tool-link">Trace a route <b>→</b></span>
+  </a>
+  <a class="tool-card" href="{{ url_for('dns_page') }}">
+    <div class="tool-card-top"><span class="tool-icon icon-amber">◎</span><span class="tool-arrow">↗</span></div>
+    <h3>DNS Lookup</h3>
+    <p>Resolve hostnames and review available IPv4 and IPv6 records.</p><span class="tool-link">Look up DNS
+      <b>→</b></span>
+  </a>
+  <a class="tool-card" href="{{ url_for('subnet_page') }}">
+    <div class="tool-card-top"><span class="tool-icon icon-pink">▦</span><span class="tool-arrow">↗</span></div>
+    <h3>Subnet Calculator</h3>
+    <p>Calculate network, broadcast, masks, and usable host range.</p><span class="tool-link">Calculate subnet
+      <b>→</b></span>
+  </a>
+  <a class="tool-card" href="{{ url_for('tcp_tester_page') }}">
+    <div class="tool-card-top"><span class="tool-icon icon-cyan">↔</span><span class="tool-arrow">↗</span></div>
+    <h3>TCP Connection Tester</h3>
+    <p>Test one TCP port on a host with a bounded connection timeout.</p><span class="tool-link">Test a connection
+      <b>→</b></span>
+  </a>
+</section>
+
+<section class="dashboard-bottom">
+  <article class="panel activity-panel">
+    <div class="panel-heading">
+      <div>
+        <div class="eyebrow">LIVE SESSION</div>
+        <h2>Recent activity</h2>
+      </div><span class="panel-count" id="activityCount">0 EVENTS</span>
+    </div>
+    <div class="activity-list" id="activityList">
+      <div class="empty-state"><span>⌁</span><strong>No diagnostics yet</strong>
+        <p>Run any network tool to see its real results here.</p>
+      </div>
+    </div>
+  </article>
+  <article class="panel chart-panel">
+    <div class="panel-heading">
+      <div>
+        <div class="eyebrow">SESSION BREAKDOWN</div>
+        <h2>Tool usage</h2>
+      </div><span class="chart-legend"><i></i> Actual checks</span>
+    </div>
+    <div class="chart-wrap"><canvas id="usageChart" aria-label="Diagnostic module usage chart"></canvas>
+      <div class="chart-center"><strong id="chartTotal">0</strong><span>CHECKS</span></div>
+    </div>
+    <div class="chart-caption" id="chartCaption">Run a diagnostic to build your session chart.</div>
+  </article>
+</section>
+{% endblock %}

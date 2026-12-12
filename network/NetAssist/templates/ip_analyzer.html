@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow"><span class="eyebrow-dot"></span> ADDRESS INTELLIGENCE</div><h1>IP Address Analyzer</h1><p class="page-lead">Resolve a hostname or inspect an IPv4/IPv6 address and its classification.</p></div>
+  <div class="module-mark blue-mark">⌕</div>
+</div>
+<div class="tool-layout">
+  <section class="panel form-panel">
+    <div class="panel-heading"><div><div class="eyebrow">TARGET INPUT</div><h2>Analyze a destination</h2></div><span class="mini-tag">SOCKET + IPADDRESS</span></div>
+    <form class="diagnostic-form" data-endpoint="/api/ip-analyzer" data-kind="ip">
+      <label for="ipTarget">IP address or domain name</label>
+      <div class="input-with-icon"><span>⌖</span><input id="ipTarget" name="target" type="text" maxlength="253" placeholder="e.g. 8.8.8.8 or example.com" autocomplete="url" required></div>
+      <p class="field-help">Accepts IPv4, IPv6, or a valid DNS hostname.</p>
+      <button class="button button-primary submit-button" type="submit"><span class="button-label">Analyze address</span><span class="button-arrow">→</span></button>
+    </form>
+  </section>
+  <aside class="panel info-panel"><div class="eyebrow">WHAT YOU’LL SEE</div><h3>Address at a glance</h3><ul class="feature-list"><li><span>01</span>Resolved IP addresses</li><li><span>02</span>IPv4 or IPv6 version</li><li><span>03</span>Private, public, or special-use class</li><li><span>04</span>Network prefix</li></ul><div class="info-callout">Classification follows Python’s standard <code>ipaddress</code> definitions.</div></aside>
+</div>
+<section class="result-section" id="resultSection" hidden><div class="section-title-row"><div><div class="eyebrow">DIAGNOSTIC OUTPUT</div><h2>Analysis result</h2></div><span class="result-time" id="resultTime"></span></div><div class="result-content" id="resultContent"></div></section>
+{% endblock %}

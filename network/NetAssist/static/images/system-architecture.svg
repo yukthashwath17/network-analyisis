@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title description">
+  <title id="title">NetAssist system architecture</title>
+  <desc id="description">Browser requests pass through Flask validation to Python networking tools and actual local operating system or network services. Results return to the dashboard and in-memory activity history.</desc>
+  <defs>
+    <linearGradient id="header" x1="0" x2="1">
+      <stop offset="0" stop-color="#17365e"/>
+      <stop offset="1" stop-color="#443878"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#627ba8"/>
+    </marker>
+    <style>
+      .title{font:700 27px Arial,sans-serif;fill:#17243a}.sub{font:14px Arial,sans-serif;fill:#61718b}
+      .heading{font:700 17px Arial,sans-serif;fill:#17243a}.body{font:14px Arial,sans-serif;fill:#4c5d76}
+      .small{font:12px Arial,sans-serif;fill:#65748c}.label{font:700 11px Arial,sans-serif;fill:#5874a3;letter-spacing:1px}
+      .box{fill:#fff;stroke:#d4deed;stroke-width:2}.blue{fill:#eff5ff;stroke:#a8c0ec}.purple{fill:#f4f0ff;stroke:#c8b7f4}
+      .green{fill:#eefaf5;stroke:#a7dbc6}.dark{fill:#f4f6fa;stroke:#c5cfdf}
+      .arrow{stroke:#627ba8;stroke-width:3;fill:none;marker-end:url(#arrow)}
+      .dashed{stroke-dasharray:8 7}
+    </style>
+  </defs>
+  <rect width="1200" height="650" rx="18" fill="#f7f9fd"/>
+  <text x="54" y="58" class="title">NetAssist · System Architecture</text>
+  <text x="54" y="84" class="sub">Local browser interface · validated Flask APIs · real operating-system networking calls</text>
+
+  <rect x="55" y="145" width="235" height="166" rx="16" class="box blue"/>
+  <text x="80" y="180" class="label">PRESENTATION</text>
+  <text x="80" y="216" class="heading">Browser dashboard</text>
+  <text x="80" y="245" class="body">HTML · CSS · JavaScript</text>
+  <text x="80" y="270" class="body">AJAX JSON requests</text>
+  <text x="80" y="295" class="small">localhost:5000</text>
+
+  <rect x="355" y="145" width="235" height="166" rx="16" class="box purple"/>
+  <text x="380" y="180" class="label">APPLICATION</text>
+  <text x="380" y="216" class="heading">Flask API</text>
+  <text x="380" y="245" class="body">Page and JSON routes</text>
+  <text x="380" y="270" class="body">Input validation</text>
+  <text x="380" y="295" class="small">Request size limits</text>
+
+  <rect x="660" y="123" width="260" height="210" rx="16" class="box green"/>
+  <text x="685" y="158" class="label">NETWORK UTILITIES</text>
+  <text x="685" y="194" class="heading">Python modules</text>
+  <text x="685" y="225" class="body">socket · DNS and TCP test</text>
+  <text x="685" y="250" class="body">ipaddress · IP and subnet</text>
+  <text x="685" y="275" class="body">subprocess · ping / route</text>
+  <text x="685" y="306" class="small">Timeouts · no shell execution</text>
+
+  <rect x="985" y="145" width="165" height="166" rx="16" class="box dark"/>
+  <text x="1008" y="180" class="label">SYSTEM</text>
+  <text x="1008" y="216" class="heading">OS &amp; network</text>
+  <text x="1008" y="245" class="body">Resolver</text>
+  <text x="1008" y="270" class="body">Ping / traceroute</text>
+  <text x="1008" y="295" class="small">Remote endpoints</text>
+
+  <path d="M290 226 H348" class="arrow"/>
+  <text x="296" y="209" class="small">HTTP</text>
+  <path d="M590 226 H652" class="arrow"/>
+  <text x="596" y="209" class="small">validated input</text>
+  <path d="M920 226 H977" class="arrow"/>
+  <text x="921" y="209" class="small">system calls</text>
+
+  <rect x="355" y="425" width="330" height="142" rx="16" class="box blue"/>
+  <text x="382" y="462" class="label">RESPONSE</text>
+  <text x="382" y="498" class="heading">Result rendering</text>
+  <text x="382" y="527" class="body">Cards · tables · command output</text>
+  <text x="382" y="551" class="small">Success, failure, and timing data</text>
+
+  <rect x="755" y="425" width="330" height="142" rx="16" class="box purple"/>
+  <text x="782" y="462" class="label">SESSION STATE</text>
+  <text x="782" y="498" class="heading">Recent activity</text>
+  <text x="782" y="527" class="body">Bounded in-memory history</text>
+  <text x="782" y="551" class="small">Dashboard counts and module chart</text>
+
+  <path d="M800 333 V388 H520 V417" class="arrow"/>
+  <text x="594" y="380" class="small">actual operation results</text>
+  <path d="M685 496 H747" class="arrow"/>
+  <path d="M755 538 H700 V590 H470 V575" class="arrow dashed"/>
+  <text x="706" y="613" class="small">dashboard activity summary</text>
+</svg>

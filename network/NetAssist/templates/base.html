@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <title>{{ page_title }} · NetAssist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">N</span>
+        <span class="brand-copy"><strong>NetAssist</strong><small>NETWORK TOOLKIT</small></span>
+      </a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-link {% if active_page == 'overview' %}active{% endif %}" href="{{ url_for('index') }}"><span class="nav-icon">⌂</span>Overview</a>
+      </nav>
+      <div class="nav-caption tools-caption">DIAGNOSTICS</div>
+      <nav class="navigation" aria-label="Network diagnostic tools">
+        <a class="nav-link {% if active_page == 'ip' %}active{% endif %}" href="{{ url_for('ip_analyzer_page') }}"><span class="nav-icon">⌕</span>IP Analyzer</a>
+        <a class="nav-link {% if active_page == 'ping' %}active{% endif %}" href="{{ url_for('ping_page') }}"><span class="nav-icon">⌁</span>Ping Test</a>
+        <a class="nav-link {% if active_page == 'traceroute' %}active{% endif %}" href="{{ url_for('traceroute_page') }}"><span class="nav-icon">⇢</span>Traceroute</a>
+        <a class="nav-link {% if active_page == 'dns' %}active{% endif %}" href="{{ url_for('dns_page') }}"><span class="nav-icon">◎</span>DNS Lookup</a>
+        <a class="nav-link {% if active_page == 'subnet' %}active{% endif %}" href="{{ url_for('subnet_page') }}"><span class="nav-icon">▦</span>Subnet Calculator</a>
+        <a class="nav-link {% if active_page == 'tcp' %}active{% endif %}" href="{{ url_for('tcp_tester_page') }}"><span class="nav-icon">↔</span>TCP Tester</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card">
+          <span class="privacy-icon">◈</span>
+          <div><strong>Local diagnostics</strong><p>Operations run from this computer.</p></div>
+        </div>
+        <div class="sidebar-version">NETASSIST <span>•</span> ACADEMIC EDITION</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumbs"><span>NetAssist</span><i>/</i><strong>{{ page_title }}</strong></div>
+        <div class="topbar-right">
+          <span class="local-badge"><span class="status-pulse"></span> LOCAL SESSION</span>
+          <div class="avatar">NA</div>
+        </div>
+      </header>
+      <section class="page-content">
+        {% block content %}{% endblock %}
+      </section>
+      <footer class="footer"><span>NetAssist · Network Diagnostics &amp; Analysis</span><span>Use only on networks you are authorized to inspect.</span></footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</body>
+</html>

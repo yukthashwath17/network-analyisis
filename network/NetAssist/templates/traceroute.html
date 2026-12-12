@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow"><span class="eyebrow-dot"></span> ROUTE DISCOVERY</div><h1>Traceroute</h1><p class="page-lead">Show the intermediate routers that respond along a path to a destination.</p></div>
+  <div class="module-mark green-mark">⇢</div>
+</div>
+<div class="tool-layout">
+  <section class="panel form-panel">
+    <div class="panel-heading"><div><div class="eyebrow">PATH ANALYSIS</div><h2>Trace a network route</h2></div><span class="mini-tag">OS-NATIVE COMMAND</span></div>
+    <form class="diagnostic-form" data-endpoint="/api/traceroute" data-kind="traceroute">
+      <label for="traceTarget">Destination hostname or IP</label>
+      <div class="input-with-icon"><span>⌖</span><input id="traceTarget" name="target" type="text" maxlength="253" placeholder="e.g. example.com" required></div>
+      <p class="field-help">Maximum 12 hops. Each command is capped at 20 seconds.</p>
+      <button class="button button-primary submit-button" type="submit"><span class="button-label">Trace route</span><span class="button-arrow">→</span></button>
+    </form>
+  </section>
+  <aside class="panel info-panel"><div class="eyebrow">HOW IT WORKS</div><h3>Hop by hop</h3><ul class="feature-list"><li><span>01</span>TTL-limited probes reveal responding hops</li><li><span>02</span>Response times are shown where available</li><li><span>03</span>Asterisks indicate unanswered probes</li><li><span>04</span>macOS/Linux use traceroute; Windows uses tracert</li></ul><div class="info-callout">Routers may hide or rate-limit traceroute responses. Missing hops are not necessarily a fault.</div></aside>
+</div>
+<section class="result-section" id="resultSection" hidden><div class="section-title-row"><div><div class="eyebrow">DIAGNOSTIC OUTPUT</div><h2>Route result</h2></div><span class="result-time" id="resultTime"></span></div><div class="result-content" id="resultContent"></div></section>
+{% endblock %}
